@@ -23,11 +23,34 @@ request = [{id:1, description: "Nuevo ingreso", code: "NI"},
 
 
 
-
+#filtra hashes con mismo request_id
 requirement_query = request_req.select { |h| h[:request_id] == 1}
+
+#extrae los requirement_id de dicho request en un array
 requirementsid = requirement_query.map { |requirid| requirid[:requirement_id] }
 
-#requirements = requirement.select { |h| h[:id] =}
+#itera sobre el array de requirement el numero de veces de la longitud del requirement array
+requirementsid.length.times do
+  requirements = requirement.select { |h| h[:id] == requirementsid.shift}
+  #extrae las descripciones de cada requirement
+  req = requirements.map { |h| h[:description] }
+  p req
+end
+
+
+
+
+
+
+
+
+#Lo de aqui abajo son pruebas que hice con los tipos de loops
+
+#while requirementsid.empty?
+  #requirement.select { |h| h[:id] == requirementsid.shift}
+ # p requirement
+#end
+
 
 
 
@@ -35,6 +58,6 @@ requirementsid = requirement_query.map { |requirid| requirid[:requirement_id] }
 #id de nuevo ingrose de tabla request como parametro    
 #luego transformar el campo de request_id por su descripcion en request y requirement_id por su descripcion en requirement
 
-p requirement_query
-p requirementsid
+#p requirement_query
+#p requirementsid
 
