@@ -24,8 +24,17 @@ request = [{id:1, description: "Nuevo ingreso", code: "NI"},
 
 
 
+requirement_query = request_req.select { |h| h[:request_id] == 1}
+requirementsid = requirement_query.map { |requirid| requirid[:requirement_id] }
 
-        
-req = request.find
+#requirements = requirement.select { |h| h[:id] =}
 
-p request_req.select { |h| h["request_id" == 1]}
+
+
+
+#id de nuevo ingrose de tabla request como parametro    
+#luego transformar el campo de request_id por su descripcion en request y requirement_id por su descripcion en requirement
+
+p requirement_query
+p requirementsid
+
